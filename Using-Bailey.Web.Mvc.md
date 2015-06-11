@@ -37,7 +37,7 @@ this is named `MvcApplication`.
     }
     ```
 
-6. Lastly, assign the dependency resolver and controller factory:
+6. Assign the dependency resolver and controller factory:
     ```
     private void BootstrapContainer()
     {
@@ -45,6 +45,18 @@ this is named `MvcApplication`.
 
         System.Web.Mvc.DependencyResolver.SetResolver(new WindsorDependencyResolver(__container));
         ControllerBuilder.Current.SetControllerFactory(new WindsorControllerFactory(__container.Kernel));
+    }
+    ```
+
+7. Lastly, call our `BootstrapContainer()` method in `Application_Start()`:
+    ```
+    protected void Application_Start()
+    {
+        // ...
+
+        BootstrapContainer();
+
+        // ...
     }
     ```
 
