@@ -1,5 +1,3 @@
-#### Using Bailey.Web.Mvc
-
 Using Bailey.Web.Mvc is fairly straight-forward. Let's see how:
 
 1. Open your site's `Global.asax.cs` file.
